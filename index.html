@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squat Knee Angle &amp; 90-Degree Squat Visualizer | Squat Angle Lab</title>
+  <meta name="description" content="Move three sliders and watch squat knee angle, hip depth, stance, and torso lean change in real time. A 2D estimate, not a form check.">
+  <link rel="canonical" href="https://squat-angle-lab.pages.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Squat Knee Angle &amp; 90-Degree Squat Visualizer">
+  <meta property="og:description" content="Move three sliders and watch squat knee angle, hip depth, stance, and torso lean change in real time. A 2D estimate, not a form check.">
+  <meta property="og:url" content="https://squat-angle-lab.pages.dev/">
+  <meta property="og:image" content="https://squat-angle-lab.pages.dev/assets/img/og-squat-angle-lab.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Squat Knee Angle &amp; 90-Degree Squat Visualizer">
+  <meta name="twitter:description" content="Interactive 2D visualizer for squat knee angle, hip depth, stance, and torso lean.">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">Squat Angle Lab<small>@3DFitnessScience</small></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#lab-stage">Lab</a>
+        <a href="#ninety-degree-squat">90° squat</a>
+        <a href="#squat-angle-vs-knee-angle">Knee angle</a>
+        <a href="#quick-reference">Reference</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    <div class="container">
+      <h1>Squat Knee Angle Visualizer</h1>
+      <p class="answer-first">
+        A squat's knee angle is the bend at the knee, measured from a straight leg. 0° is straight, 90° puts the thigh roughly horizontal, and deeper angles fold the knee further. Slide the controls below and watch the knee angle, hip depth, and torso lean change together in real time.
+      </p>
+
+      <noscript>
+        <p class="answer-first">This interactive lab needs JavaScript. The written guide, reference table, and FAQ below work without it.</p>
+      </noscript>
+
+      <div class="ref-banner" id="ref-banner" hidden>
+        <span class="ref-banner__text">
+          This setup came from a <a data-ref-link href="#" rel="noopener nofollow" target="_blank">@3DFitnessScience video</a>.
+        </span>
+      </div>
+
+      <section id="lab-stage" class="lab-stage" aria-labelledby="lab-title">
+        <h2 id="lab-title">Interactive Squat Angle Lab</h2>
+
+        <div class="lab-stage__canvas">
+          <svg id="lab-svg" viewBox="0 0 960 480" role="img" aria-labelledby="rig-desc">
+            <desc id="rig-desc">Side view of a squat. Muted lines show a reference 90-degree squat. Accent lines show the current setup. A dashed horizontal line marks knee level (parallel).</desc>
+            <g id="rig-ground"></g>
+            <g id="rig-reference"></g>
+            <g id="rig-current"></g>
+            <g id="rig-annotations"></g>
+          </svg>
+        </div>
+        <p class="muted" style="font-size:0.8125rem; margin-top:var(--space-2);">Muted line: reference (90°, hip-width, upright). Accent line: current setup. Dashed line: knee level (parallel).</p>
+
+        <div class="lab-controls">
+          <div class="control">
+            <div class="control__header">
+              <label class="control__label" for="depth-slider">Knee angle (depth)</label>
+              <span class="control__value" id="depth-value">90°</span>
+            </div>
+            <input type="range" id="depth-slider" min="60" max="140" step="1" value="90" aria-describedby="depth-hint">
+            <span class="control__hint" id="depth-hint">60° is shallow. 90° is roughly parallel. 140° is deep.</span>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-preset-group="depth" data-preset-value="90">90°</button>
+              <button type="button" class="preset-btn" data-preset-group="depth" data-preset-value="100">Below parallel</button>
+              <button type="button" class="preset-btn" data-preset-group="depth" data-preset-value="125">Full</button>
+            </div>
+          </div>
+
+          <div class="control">
+            <div class="control__header">
+              <label class="control__label" for="stance-slider">Stance width</label>
+              <span class="control__value" id="stance-value">1.10×</span>
+            </div>
+            <input type="range" id="stance-slider" min="0.8" max="2.0" step="0.05" value="1.1" aria-describedby="stance-hint">
+            <span class="control__hint" id="stance-hint">Ratio to shoulder width. 1.10× is hip-width.</span>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-preset-group="stance" data-preset-value="0.8">Narrow</button>
+              <button type="button" class="preset-btn" data-preset-group="stance" data-preset-value="1.1">Hip</button>
+              <button type="button" class="preset-btn" data-preset-group="stance" data-preset-value="1.6">Wide</button>
+            </div>
+          </div>
+
+          <div class="control">
+            <div class="control__header">
+              <label class="control__label" for="lean-slider">Torso lean</label>
+              <span class="control__value" id="lean-value">0°</span>
+            </div>
+            <input type="range" id="lean-slider" min="0" max="45" step="1" value="0" aria-describedby="lean-hint">
+            <span class="control__hint" id="lean-hint">Degrees forward from vertical. 0° is upright.</span>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-preset-group="lean" data-preset-value="0">Upright</button>
+              <button type="button" class="preset-btn" data-preset-group="lean" data-preset-value="15">Lean</button>
+              <button type="button" class="preset-btn" data-preset-group="lean" data-preset-value="30">Hinge</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <label class="toggle">
+            <input type="checkbox" id="ghost-toggle" checked>
+            <span>Show illustrative fault ghost</span>
+          </label>
+          <button type="button" class="btn" id="reset-button">Reset</button>
+          <button type="button" class="btn btn--primary" id="copy-link">Copy link to this setup</button>
+          <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        </div>
+
+        <div class="fault-ghost" id="fault-ghost" hidden>
+          <p class="fault-ghost__label" data-fault-label></p>
+          <p class="fault-ghost__note" data-fault-note></p>
+        </div>
+
+        <div class="readout-rail">
+          <div class="readout">
+            <span class="readout__label">Knee angle</span>
+            <span class="readout__value mono" id="readout-knee">90°</span>
+            <span class="readout__note" id="readout-knee-note">near 90°</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Hip depth</span>
+            <span class="readout__value mono" id="readout-depth">0 cm</span>
+            <span class="readout__note" id="readout-depth-note">at parallel</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Stance</span>
+            <span class="readout__value mono" id="readout-stance">1.10×</span>
+            <span class="readout__note" id="readout-stance-note">hip-width</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Torso lean</span>
+            <span class="readout__value mono" id="readout-torso">0°</span>
+            <span class="readout__note" id="readout-torso-note">upright</span>
+          </div>
+        </div>
+
+        <div class="delta">
+          <p class="delta__title">What changed vs. reference (90°, hip-width, upright)</p>
+          <div class="delta__row" data-delta-id="knee">
+            <span class="delta__label">Knee angle</span>
+            <span class="delta__value" data-delta-value>0°</span>
+            <span class="delta__sentence" data-delta-sentence></span>
+          </div>
+          <div class="delta__row" data-delta-id="depth">
+            <span class="delta__label">Hip depth</span>
+            <span class="delta__value" data-delta-value>0 cm</span>
+            <span class="delta__sentence" data-delta-sentence></span>
+          </div>
+          <div class="delta__row" data-delta-id="stance">
+            <span class="delta__label">Stance</span>
+            <span class="delta__value" data-delta-value>0×</span>
+            <span class="delta__sentence" data-delta-sentence></span>
+          </div>
+          <div class="delta__row" data-delta-id="torso">
+            <span class="delta__label">Torso lean</span>
+            <span class="delta__value" data-delta-value>0°</span>
+            <span class="delta__sentence" data-delta-sentence></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ninety-degree-squat">
+        <h2>What is a 90-degree squat?</h2>
+        <h3>Definition</h3>
+        <div class="prose">
+          <p>A 90-degree squat is a squat where the knee is bent to 90 degrees — the thigh is roughly parallel to the floor, and the shank is roughly vertical. The hip crease sits at about the same height as the knee. In the lab above, this is the reference setup.</p>
+        </div>
+        <h3>What it isn't</h3>
+        <div class="prose">
+          <p>A 90-degree squat is not a rule. It's a position. Some lifters need more depth for their sport; others choose less depth for knee comfort or mobility limits. The angle is a tool for description, not a prescription.</p>
+        </div>
+      </section>
+
+      <section class="section" id="squat-angle-vs-knee-angle">
+        <h2>Squat angle vs. knee angle</h2>
+        <h3>How each is measured</h3>
+        <div class="prose">
+          <p>"Squat angle" is an ambiguous term. In coaching it usually means the torso angle from vertical. In some biomechanics papers it means the knee angle; in others, the hip angle. Knee angle is more specific: it's the bend at the knee between the shank and the femur, with 0° at a straight leg and 180° at full fold. This page uses knee angle as the primary measure and torso angle as the secondary.</p>
+        </div>
+        <h3>Why sources disagree</h3>
+        <div class="prose">
+          <p>Two sources can report different knee angles for the same lift because they measure from different landmarks, the camera angle changes the apparent angle, and 2D photos vs. 3D motion capture give different values. The pattern across depth is what matters. Not the exact number.</p>
+        </div>
+      </section>
+
+      <section class="section" id="depth-stance-lean">
+        <h2>How depth, stance, and torso lean move the numbers</h2>
+        <h3>Depth</h3>
+        <div class="prose">
+          <p>Deeper knee flexion pushes the knee angle past 90°. Past 90°, the shank may tilt forward as the ankle dorsiflexes. In a real squat, ankle mobility often limits how deep you can go with a given stance and torso lean. This model keeps the shank vertical for simplicity, which makes the hip depth estimate slightly conservative.</p>
+        </div>
+        <h3>Stance width</h3>
+        <div class="prose">
+          <p>In the side view, stance width mostly changes the base of support and femur rotation, not the knee angle itself. Knee angle depends mainly on depth and torso lean. Stance does change which muscles feel the load — a wider stance tends to shift work toward the adductors and glutes.</p>
+        </div>
+        <h3>Torso lean</h3>
+        <div class="prose">
+          <p>More forward lean loads the hip extensors and lower back. Less lean loads the quadriceps. Most lifters find a lean that keeps the bar over mid-foot and lets them reach their chosen depth without the heels lifting. Individual anatomy drives the answer.</p>
+        </div>
+      </section>
+
+      <section class="section" id="quick-reference">
+        <h2>Quick reference</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Term</th>
+                <th scope="col">What it measures</th>
+                <th scope="col">Typical range</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Knee angle</td>
+                <td>Bend at the knee, straight = 0°</td>
+                <td>60°–140° in typical squats</td>
+                <td>90° ≈ thigh parallel</td>
+              </tr>
+              <tr>
+                <td>Hip angle</td>
+                <td>Bend at the hip, straight = 0°</td>
+                <td>45°–90°</td>
+                <td>Depends on torso lean</td>
+              </tr>
+              <tr>
+                <td>Torso lean</td>
+                <td>Forward tilt from vertical</td>
+                <td>0°–45°</td>
+                <td>Hip-dominant lifts lean more</td>
+              </tr>
+              <tr>
+                <td>Depth</td>
+                <td>How low the hip travels</td>
+                <td>Above, at, or below parallel</td>
+                <td>Below parallel = hip below knee</td>
+              </tr>
+              <tr>
+                <td>Stance width</td>
+                <td>Foot spacing</td>
+                <td>0.8×–2.0× shoulder width</td>
+                <td>Individual variation is large</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq">
+        <h2>Questions from lifters</h2>
+
+        <details>
+          <summary>What is a good knee angle for a squat?</summary>
+          <p>There's no universal number. 90° is a useful reference because it puts the thigh near parallel. Lifters with longer femurs often squat with more torso lean and a slightly different knee angle. What matters is that the knee tracks over the foot and you reach a depth you can control.</p>
+        </details>
+
+        <details>
+          <summary>Is a 90-degree squat deep enough?</summary>
+          <p>It depends on the goal. For general strength and hypertrophy, 90° is often enough. For powerlifting, the hip crease must drop below the knee. For Olympic weightlifting, depth is much deeper. Pick the depth your sport or training demands.</p>
+        </details>
+
+        <details>
+          <summary>Why do different sources show different knee angles for the same squat?</summary>
+          <p>Camera angle, landmark choice, and 2D vs. 3D measurement all change the number. A side-view photo at hip level gives a different reading than a head-on video. Use the pattern, not the exact number.</p>
+        </details>
+
+        <details>
+          <summary>Does stance width change the knee angle?</summary>
+          <p>In the side view, stance width mostly changes base and femur rotation, not the knee angle itself. Knee angle depends mainly on depth and torso lean. Stance affects which muscles feel the load.</p>
+        </details>
+
+        <details>
+          <summary>Is this a form check?</summary>
+          <p>No. This is a 2D visual model for exploring how depth, stance, and torso lean relate to squat angles. It uses fixed limb lengths and a planar view. For a form check, work with a qualified coach or physio.</p>
+        </details>
+      </section>
+
+      <section class="section" id="assumptions">
+        <h2>Model assumptions and limits</h2>
+        <div class="assumptions">
+          <ul>
+            <li>2D side-view model. The camera sits level with the hip and the view is planar.</li>
+            <li>Femur and tibia are each 45 cm. Real limb lengths change the numbers.</li>
+            <li>The shank stays vertical for the depth estimate. Ankle mobility is not modeled.</li>
+            <li>Stance width is a ratio to shoulder width, not an absolute measurement.</li>
+            <li>Knee angle is flexion from a straight leg: 0° straight, 180° fully folded.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section video-section" id="videos" data-video-section aria-live="polite">
+        <h2>Watch the 3D breakdown</h2>
+        <p class="muted">Related @3DFitnessScience videos load below when we switch them on. Same joint-angle ideas, shown in 3D with full anatomy context.</p>
+        <div class="video-grid" data-video-grid></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Squat Angle Lab is a static visual explorer by <a href="https://www.youtube.com/@3DFitnessScience" rel="noopener" target="_blank">@3DFitnessScience</a>. No tracking, no accounts, no AI. Just math you can see.</p>
+      <p>This is a 2D estimate, not a form check. For individual guidance, talk to a qualified coach or physio.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/js/lab-ui.js"></script>
+  <script type="module">
+    import { paramsToState, normalizeState, DEFAULTS } from "./assets/js/lab-model.js";
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const SCALE = 2.5;
+    const FEMUR_PX = 45 * SCALE;
+    const TIBIA_PX = 45 * SCALE;
+    const TORSO_PX = 50 * SCALE;
+    const HEAD_R = 14;
+    const FOOT_BASE_PX = 12 * SCALE;
+
+    const ANKLE = { x: 400, y: 420 };
+    const KNEE = { x: ANKLE.x, y: ANKLE.y - TIBIA_PX };
+
+    function el(tag, attrs = {}) {
+      const e = document.createElementNS(SVG_NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
+
+    function line(p1, p2, cls) {
+      return el("line", {
+        x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+        class: cls, "stroke-linecap": "round"
+      });
+    }
+
+    function dot(p, cls) {
+      return el("circle", { cx: p.x, cy: p.y, r: 4, class: cls });
+    }
+
+    function hipPos(depthDeg) {
+      const r = (depthDeg * Math.PI) / 180;
+      return {
+        x: KNEE.x + FEMUR_PX * Math.sin(r),
+        y: KNEE.y - FEMUR_PX * Math.cos(r),
+      };
+    }
+
+    function shoulderPos(hip, leanDeg) {
+      const r = (leanDeg * Math.PI) / 180;
+      return {
+        x: hip.x + TORSO_PX * Math.sin(r),
+        y: hip.y - TORSO_PX * Math.cos(r),
+      };
+    }
+
+    function drawFigure(group, state, cls) {
+      group.innerHTML = "";
+      const hip = hipPos(state.depth);
+      const shoulder = shoulderPos(hip, state.lean);
+
+      group.appendChild(line(hip, shoulder, cls));
+      group.appendChild(line(KNEE, hip, cls));
+      group.appendChild(line(ANKLE, KNEE, cls));
+
+      const headRad = (state.lean * Math.PI) / 180;
+      group.appendChild(el("circle", {
+        cx: shoulder.x + HEAD_R * Math.sin(headRad),
+        cy: shoulder.y - HEAD_R * Math.cos(headRad),
+        r: HEAD_R,
+        class: cls
+      }));
+
+      const footLen = FOOT_BASE_PX * (0.6 + 0.4 * state.stance);
+      group.appendChild(el("line", {
+        x1: ANKLE.x - 20, y1: ANKLE.y,
+        x2: ANKLE.x + footLen, y2: ANKLE.y,
+        class: cls, "stroke-linecap": "round"
+      }));
+
+      group.appendChild(dot(ANKLE, cls));
+      group.appendChild(dot(KNEE, cls));
+      group.appendChild(dot(hip, cls));
+    }
+
+    function drawAnnotations(group, state) {
+      group.innerHTML = "";
+
+      group.appendChild(el("line", {
+        x1: 100, y1: KNEE.y, x2: 860, y2: KNEE.y,
+        class: "datum", "stroke-dasharray": "6 4"
+      }));
+
+      const r = 40;
+      const rad = (state.depth * Math.PI) / 180;
+      const start = { x: KNEE.x, y: KNEE.y - r };
+      const end = { x: KNEE.x + r * Math.sin(rad), y: KNEE.y - r * Math.cos(rad) };
+      const largeArc = state.depth > 180 ? 1 : 0;
+
+      group.appendChild(el("path", {
+        d: `M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 1 ${end.x} ${end.y}`,
+        class: "knee-arc"
+      }));
+
+      const midRad = (state.depth / 2) * Math.PI / 180;
+      const labelR = r + 32;
+      const t = el("text", {
+        x: KNEE.x + labelR * Math.sin(midRad),
+        y: KNEE.y - labelR * Math.cos(midRad),
+        "font-family": "'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace",
+        "font-size": "14",
+        "font-weight": "600",
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+        fill: "#C6532F"
+      });
+      t.textContent = `${state.depth}°`;
+      group.appendChild(t);
+    }
+
+    function drawGround(group) {
+      group.innerHTML = "";
+      group.appendChild(el("line", {
+        x1: 100, y1: ANKLE.y + 10, x2: 860, y2: ANKLE.y + 10,
+        stroke: "#D8D1C2", "stroke-width": "2"
+      }));
+      for (let x = 120; x <= 840; x += 40) {
+        group.appendChild(el("line", {
+          x1: x, y1: ANKLE.y + 10, x2: x, y2: ANKLE.y + 16,
+          stroke: "#D8D1C2", "stroke-width": "1"
+        }));
+      }
+    }
+
+    function renderRig(state) {
+      const groundEl = document.getElementById("rig-ground");
+      const refEl = document.getElementById("rig-reference");
+      const curEl = document.getElementById("rig-current");
+      const annEl = document.getElementById("rig-annotations");
+      if (!groundEl || !refEl || !curEl || !annEl) return;
+
+      drawGround(groundEl);
+      drawFigure(refEl, { depth: 90, stance: 1.1, lean: 0 }, "ref-figure");
+      drawFigure(curEl, state, "current-figure");
+      drawAnnotations(annEl, state);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = [...params].length ? paramsToState(params) : normalizeState(DEFAULTS);
+    renderRig(initial);
+
+    document.addEventListener("lab:state", (e) => {
+      renderRig(e.detail.state);
+    });
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Squat Angle Lab",
+    "alternateName": "Squat Knee Angle Visualizer",
+    "url": "https://squat-angle-lab.pages.dev/",
+    "description": "Interactive 2D visualizer for squat knee angle, hip depth, stance width, and torso lean. Move sliders and see the numbers change in real time.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern browser with JavaScript enabled.",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Interactive knee angle, depth, stance, and torso lean sliders",
+      "Live readouts for knee angle, hip depth, stance ratio, and torso angle",
+      "Delta comparison against a 90-degree reference squat",
+      "URL deep links with ?depth=&stance=&lean= parameters",
+      "Planar 2D estimate, not a form check"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "3D Fitness Science",
+      "url": "https://www.youtube.com/@3DFitnessScience"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a good knee angle for a squat?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There's no universal number. 90° is a useful reference because it puts the thigh near parallel. Lifters with longer femurs often squat with more torso lean and a slightly different knee angle. What matters is that the knee tracks over the foot and you reach a depth you can control."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a 90-degree squat deep enough?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the goal. For general strength and hypertrophy, 90° is often enough. For powerlifting, the hip crease must drop below the knee. For Olympic weightlifting, depth is much deeper. Pick the depth your sport or training demands."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do different sources show different knee angles for the same squat?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Camera angle, landmark choice, and 2D vs. 3D measurement all change the number. A side-view photo at hip level gives a different reading than a head-on video. Use the pattern, not the exact number."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does stance width change the knee angle?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the side view, stance width mostly changes base and femur rotation, not the knee angle itself. Knee angle depends mainly on depth and torso lean. Stance affects which muscles feel the load."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this a form check?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is a 2D visual model for exploring how depth, stance, and torso lean relate to squat angles. It uses fixed limb lengths and a planar view. For a form check, work with a qualified coach or physio."
+        }
+      }
+    ]
+  }
+  </script>
+</body>
+</html>
