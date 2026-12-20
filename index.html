@@ -56,7 +56,7 @@
         <h2 id="lab-title">Interactive Squat Angle Lab</h2>
 
         <div class="lab-stage__canvas">
-          <svg id="lab-svg" viewBox="0 0 960 480" role="img" aria-labelledby="rig-desc">
+          <svg id="lab-svg" viewBox="0 0 960 560" role="img" aria-labelledby="rig-desc">
             <desc id="rig-desc">Side view of a squat. Muted lines show a reference 90-degree squat. Accent lines show the current setup. A dashed horizontal line marks knee level (parallel).</desc>
             <g id="rig-ground"></g>
             <g id="rig-reference"></g>
@@ -343,7 +343,7 @@
     const HEAD_R = 14;
     const FOOT_BASE_PX = 12 * SCALE;
 
-    const ANKLE = { x: 400, y: 420 };
+    const ANKLE = { x: 400, y: 400 };
     const KNEE = { x: ANKLE.x, y: ANKLE.y - TIBIA_PX };
 
     function el(tag, attrs = {}) {
